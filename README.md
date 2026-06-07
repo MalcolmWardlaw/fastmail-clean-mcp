@@ -33,6 +33,10 @@ knob, so this proxy intercepts and cleans there. The goal: stream full-ish
 bodies of an entire inbox sweep into context and categorize with real compute —
 not guess from previews, and not hard-pull raw bodies that blow up every time.
 
+## Why JMAP
+
+JMAP is what makes the in-retrieval-path strip clean rather than a hack. A single batched `Email/get` fetches exactly the body parts requested, server-side, in one round trip — the proxy receives structured JSON and sanitizes it before a byte reaches the model. The same job over IMAP means stateful per-message fetches and MIME-tree walking on the client; doable, but a different and worse experience. JMAP is a modern, thoughtfully designed mail protocol that deserves far wider adoption, and this proxy is a small argument for it.
+
 ## Architecture
 
 The two servers sit side by side over the same JMAP account. Neither knows the
