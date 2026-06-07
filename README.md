@@ -1,5 +1,9 @@
 # fastmail-clean-mcp
 
+> **Part of [email-cleaner-for-llms](https://github.com/MalcolmWardlaw/email-cleaner-for-llms)** — a small family of sanitizing MCP proxies that sit between a mail API and the LLM, flattening HTML and stripping cruft so a model can batch-classify and act on hundreds of messages without blowing its context window.
+>
+> **Backends:** [graph-m365-mcp](https://github.com/MalcolmWardlaw/graph-m365-mcp) (Microsoft 365 / Graph) · **fastmail-clean-mcp** (Fastmail / JMAP) · IMAP (planned)
+
 A **sanitizing Fastmail MCP proxy**. It speaks JMAP directly to
 `api.fastmail.com` and returns email bodies already stripped of HTML, tracking
 URLs, and invisible preview padding — so the model never pays tokens for noise
